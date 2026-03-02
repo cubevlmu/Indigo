@@ -1,0 +1,32 @@
+{
+  "name": "project-indigo",
+  "version": "0.1.0",
+  "builtin-baseline": "9eec002df1cd109f8f104cd966a763daf9751489",
+  "dependencies": [
+    "antlr4",
+    "cli11",
+    "sqlite3"
+  ],
+  "features": {
+    "tests": {
+      "description": "GoogleTest suites",
+      "dependencies": ["gtest"]
+    },
+    "rpc": {
+      "description": "HTTP JSON-RPC server",
+      "dependencies": [
+        { "name": "cpp-httplib", "default-features": false },
+        "nlohmann-json",
+        "yaml-cpp"
+      ]
+    },
+    "mysql": {
+      "description": "MySQL execution driver",
+      "dependencies": ["libmysql"]
+    },
+    "postgresql": {
+      "description": "PostgreSQL execution driver",
+      "dependencies": ["libpq"]
+    }
+  }
+}
