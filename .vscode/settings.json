@@ -1,0 +1,16 @@
+{
+  "[cpp]": {
+    "editor.defaultFormatter": "ms-vscode.cpptools"
+  },
+  "C_Cpp.formatting": "vcFormat",
+  "cmake.useCMakePresets": "never",
+  "cmake.generator": "Ninja",
+  "cmake.buildDirectory": "${workspaceFolder}/build/vscode/${buildKit}/${buildType}",
+  "cmake.copyCompileCommands": "${workspaceFolder}/compile_commands.json",
+  "cmake.configureSettings": {
+    "CMAKE_TOOLCHAIN_FILE": "${workspaceFolder}/cmake/vcpkg.cmake",
+    "CMAKE_EXPORT_COMPILE_COMMANDS": true,
+    "INDIGO_BUILD_TESTS": true,
+    "INDIGO_BUILD_RPC": true
+  }
+}
