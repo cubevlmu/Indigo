@@ -1,0 +1,6 @@
+module Indigo.Std.Console
+
+extern namespace Console {
+    func Print(value : string)
+    func PrintLine(value : string)
+}

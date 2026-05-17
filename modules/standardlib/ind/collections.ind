@@ -1,0 +1,6 @@
+module Indigo.Std.Collections
+
+extern namespace Collections {
+    func DistinctInt(values : int[]) : int[]
+    func TakeInt(values : int[], limit : int) : int[]
+}
