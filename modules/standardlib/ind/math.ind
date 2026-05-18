@@ -1,0 +1,11 @@
+module Indigo.Std.Math
+
+extern namespace Math {
+    func AbsInt(value : int) : int
+    func ClampInt(value : int, lower : int, upper : int) : int
+    func Abs(value : float64) : float64
+    func Sqrt(value : float64) : float64
+    func Pow(value : float64, exponent : float64) : float64
+    func Floor(value : float64) : float64
+    func Ceil(value : float64) : float64
+}

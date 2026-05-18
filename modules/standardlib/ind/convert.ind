@@ -1,0 +1,7 @@
+module Indigo.Std.Convert
+
+extern namespace Convert {
+    func ParseInt32(value : string) : int32
+    func ParseInt64(value : string) : int64
+    func TryParseInt32(value : string) : int32?
+}
