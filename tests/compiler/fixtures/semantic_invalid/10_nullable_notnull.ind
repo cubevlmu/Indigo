@@ -1,0 +1,5 @@
+database Main {
+    table T {
+        name : string? notnull
+    }
+}
