@@ -1,0 +1,6 @@
+struct User {
+    name : string
+}
+func f(u : User?) {
+    var x = u.name
+}
