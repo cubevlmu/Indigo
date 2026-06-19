@@ -1,0 +1,4 @@
+func f() {
+    var x = from User u
+        where u.id > 0
+}

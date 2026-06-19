@@ -1,0 +1,5 @@
+func f() {
+    var x = from User u
+        join Post p
+        select u
+}
