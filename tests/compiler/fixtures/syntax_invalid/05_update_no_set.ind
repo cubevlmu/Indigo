@@ -1,0 +1,4 @@
+func f() {
+    update User u
+    where u.id == 1
+}
