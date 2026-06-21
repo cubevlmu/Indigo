@@ -1,0 +1,8 @@
+database Main {
+    table T {
+        id : int
+        constraints {
+            foreign(id) User.id
+        }
+    }
+}
