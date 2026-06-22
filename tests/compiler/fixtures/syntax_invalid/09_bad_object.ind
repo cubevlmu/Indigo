@@ -1,0 +1,5 @@
+func f() {
+    var x = new User {
+        name = "A"
+    }
+}
