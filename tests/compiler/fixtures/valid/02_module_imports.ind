@@ -1,0 +1,4 @@
+module app.main
+import "models/user.ind"
+func init() {
+}
