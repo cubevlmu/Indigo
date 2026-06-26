@@ -1,0 +1,9 @@
+struct User {
+    id : int64
+}
+func f() {
+    var u = new User {
+        id: 1
+    }
+    var a : int[] = new int[10]
+}
