@@ -1,0 +1,11 @@
+database Main {
+    schema App {
+        table User {
+            id : int64 primary auto
+            email : string unique
+            indexes {
+                index(email)
+            }
+        }
+    }
+}
