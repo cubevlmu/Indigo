@@ -1,0 +1,6 @@
+func q(minAge : int) {
+    var x = from User u
+        where u.age >= minAge
+        order u.age desc
+        select u
+}
