@@ -1,0 +1,12 @@
+func f(id : int64, name : string) {
+    insert new User {
+        name: name
+    }
+    update User u
+    where u.id == id
+    set {
+        u.name = name
+    }
+    delete User u
+    where u.id == id
+}
