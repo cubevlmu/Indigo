@@ -1,0 +1,7 @@
+func f(ok : bool) {
+    transaction {
+        if !ok {
+            rollback
+        }
+    }
+}
