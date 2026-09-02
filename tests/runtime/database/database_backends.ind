@@ -1,0 +1,73 @@
+module BackendCheck
+
+database Main {
+    table Person {
+        id : int primary
+        name : string
+        score : int?
+        payload : bytes
+    }
+}
+
+@export
+func Exercise(blob : bytes) : int {
+    transaction {
+        insert new Person { id: 1, name: "Ada", score: null, payload: blob }
+    }
+    update Person p
+    where p.id == 1
+    set {
+        p.name = "O'Reilly"
+    }
+    return count from Person p
+        where p.name == "O'Reilly"
+        select p
+}
+
+@export
+func ReadPayload() : bytes {
+    return single from Person p
+        where p.id == 1
+        select p.payload
+}
+
+@export
+func ReadScore() : int? {
+    return single from Person p
+        where p.id == 1
+        select p.score
+}
+
+@export
+func FailWrite(blob : bytes) {
+    transaction {
+        insert new Person { id: 2, name: "pending", score: 1, payload: blob }
+        insert new Person { id: 1, name: "duplicate", score: 2, payload: blob }
+    }
+}
+
+func RevertInner(blob : bytes) {
+    transaction {
+        insert new Person { id: 2, name: "savepoint", score: 3, payload: blob }
+        rollback
+    }
+}
+
+@export
+func Savepoint(blob : bytes) {
+    transaction {
+        insert new Person { id: 1, name: "outer", score: 4, payload: blob }
+        RevertInner(blob)
+    }
+}
+
+@export
+func ReadTotal() : int {
+    return count from Person p select p
+}
+
+@export
+func ClearRow() {
+    delete Person p
+    where p.id == 1
+}
