@@ -1,0 +1,126 @@
+struct UserSummary {
+    id : int64
+    nick : string?
+}
+
+database Main {
+    table User {
+        id : int64 primary
+        email : string unique
+        nick : string?
+    }
+    table Purchase {
+        id : int64 primary
+        userId : int64
+        amount : int
+        constraints {
+            foreign(userId) references User.id
+        }
+    }
+}
+
+func Seed() {
+    transaction {
+        insert new User { id: 1, email: "A" }
+        insert new User { id: 2, email: "B" }
+        insert new Purchase { id: 1, userId: 1, amount: 5 }
+        insert new Purchase { id: 2, userId: 1, amount: 10 }
+    }
+}
+
+func ProjectedUsers() : UserSummary[] {
+    return from User u
+        order u.id asc
+        select new UserSummary { id: u.id, nick: u.nick }
+}
+
+func JoinedCount() : int {
+    var rows = from User u
+        join Purchase p on u.id == p.userId
+        select { email: u.email, amount: p.amount }
+    return rows.length
+}
+
+func LeftEntities() : Purchase?[] {
+    return from User u
+        left join Purchase p on u.id == p.userId
+        order u.id asc, p.id asc
+        select p
+}
+
+func Grouped() : int {
+    var rows = from Purchase p
+        group by p.userId
+        having count(p.id) > 1
+        select { userId: p.userId, total: count(p.id) }
+    return rows.length
+}
+
+func FirstMissingJoin() : Purchase? {
+    return first from User u
+        left join Purchase p on u.id == p.userId
+        where u.id == 2
+        select p
+}
+
+func SingleMissingJoin() : Purchase? {
+    return single from User u
+        left join Purchase p on u.id == p.userId
+        where u.id == 2
+        select p
+}
+
+func Buyers() : int {
+    var rows = from User u
+        where (exists from Purchase p
+            where p.userId == u.id
+            select p)
+        select u
+    return rows.length
+}
+
+func NestedCount() : int {
+    return single from User u
+        where u.id == 1
+        select (count from Purchase p
+            where p.userId == u.id
+            select p)
+}
+
+func DistinctPage() : int[] {
+    return from Purchase p
+        order p.amount desc
+        skip 1
+        take 1
+        select distinct p.amount
+}
+
+func NullNick() : int {
+    return count from User u
+        where u.nick == null
+        select u
+}
+
+func FirstMissing() : int? {
+    return first from Purchase p
+        where p.id == 99
+        select p.amount
+}
+
+func SingleMany() : int {
+    return single from Purchase p select p.amount
+}
+
+func SingleOne() : int {
+    return single from Purchase p
+        where p.id == 1
+        select p.amount
+}
+
+func BadForeignKey() {
+    insert new Purchase { id: 3, userId: 99, amount: 1 }
+}
+
+func BadUnique() {
+    insert new User { id: 3, email: "A" }
+}
