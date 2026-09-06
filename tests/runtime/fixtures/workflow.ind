@@ -1,0 +1,108 @@
+database Main {
+    table User {
+        id : int64 primary auto
+        name : string
+        age : int = 0
+    }
+}
+
+func Seed(name : string, age : int) {
+    transaction {
+        insert new User { name: name, age: age }
+    }
+}
+
+func ReadCount() : int {
+    return count from User u select u
+}
+
+func SeedSpecial() {
+    Seed("中\0O'Reilly", 30)
+}
+
+func SpecialCount() : int {
+    return count from User u
+        where u.name == "中\0O'Reilly"
+        select u
+}
+
+func Adults(minAge : int) : User[] {
+    return from User u
+        where u.age >= minAge
+        order u.age desc
+        select u
+}
+
+func ReturnCommit() {
+    transaction {
+        insert new User { name: "return", age: 10 }
+        return
+    }
+}
+
+func ThrowRollback() {
+    transaction {
+        insert new User { name: "throw", age: 10 }
+        throw "discard"
+    }
+}
+
+func ExplicitRollback() {
+    transaction {
+        insert new User { name: "rollback", age: 10 }
+        rollback
+    }
+}
+
+func RollbackSeed() {
+    transaction {
+        insert new User { name: "inner", age: 10 }
+        rollback
+    }
+}
+
+func Nested() {
+    transaction {
+        insert new User { name: "outer", age: 10 }
+        RollbackSeed()
+    }
+}
+
+func LoopExits() {
+    for var i = 0; i < 4; i++ {
+        transaction {
+            insert new User { name: "loop", age: i }
+            if i == 0 {
+                continue
+            }
+            if i == 1 {
+                break
+            }
+        }
+    }
+}
+
+func BumpSpecial() {
+    update User u
+    where u.name == "中\0O'Reilly"
+    set {
+        u.age += 1
+    }
+}
+
+func SpecialAge() : int {
+    return single from User u
+        where u.name == "中\0O'Reilly"
+        select u.age
+}
+
+func DeleteSpecial() {
+    delete User u
+    where u.name == "中\0O'Reilly"
+}
+
+func main() : int {
+    Seed("Alice", 22)
+    Seed("Bob", 41)
+    return ReadCount()
+}
