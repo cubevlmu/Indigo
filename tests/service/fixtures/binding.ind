@@ -1,0 +1,12 @@
+module Binding.class
+import "rpc.ind"
+
+@export
+func NullableNumber(class : int?, cancellationToken : bool) : int? {
+    return class
+}
+
+@export
+func Scalars(flag : bool, character : char, signed32 : int32, unsigned32 : uint32, singleValue : float32, doubleValue : float64, amount : decimal, dateValue : date, timeValue : time, moment : datetime) : decimal {
+    return amount
+}
