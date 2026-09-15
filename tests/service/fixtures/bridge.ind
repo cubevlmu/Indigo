@@ -1,0 +1,4 @@
+// Keep the two ReadTotal declarations in separate import scopes while
+// compiling both into the same artifact.
+module Bridge
+import "other.ind"
