@@ -1,0 +1,6 @@
+module Other
+
+@export
+func ReadTotal() : int {
+    return 42
+}
