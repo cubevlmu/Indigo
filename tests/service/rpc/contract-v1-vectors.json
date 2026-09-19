@@ -1,0 +1,20 @@
+[
+  {"name":"legacy nullable","params":{"function":"Accounts.Echo","args":[null]},"result":null},
+  {"name":"nullable missing","params":{"function":"Accounts.Echo","args":[]},"error":-32602},
+  {"name":"unicode and NUL","params":{"function":"Accounts.Echo","args":["中\u0000🚀"]},"result":"中\u0000🚀"},
+  {"name":"signed minimum","params":{"function":"Wire.EchoSigned","args":["-9223372036854775808"]},"result":"-9223372036854775808"},
+  {"name":"signed overflow","params":{"function":"Wire.EchoSigned","args":["9223372036854775808"]},"error":-32602},
+  {"name":"signed JSON number","params":{"function":"Wire.EchoSigned","args":[1]},"error":-32602},
+  {"name":"unsigned maximum","params":{"function":"Wire.EchoUnsigned","args":["18446744073709551615"]},"result":"18446744073709551615"},
+  {"name":"unsigned overflow","params":{"function":"Wire.EchoUnsigned","args":["18446744073709551616"]},"error":-32602},
+  {"name":"bytes","params":{"function":"Wire.EchoBytes","args":["AP8="]},"result":"AP8="},
+  {"name":"invalid base64","params":{"function":"Wire.EchoBytes","args":["AP9="]},"error":-32602},
+  {"name":"decimal precision","params":{"function":"Wire.EchoDecimal","args":["1234567890.123456789012300"]},"result":"1234567890.123456789012300"},
+  {"name":"decimal JSON number","params":{"function":"Wire.EchoDecimal","args":[1.25]},"error":-32602},
+  {"name":"date","params":{"function":"Wire.EchoDate","args":["2024-02-29"]},"result":"2024-02-29"},
+  {"name":"time","params":{"function":"Wire.EchoTime","args":["23:59:59.123456"]},"result":"23:59:59.123456"},
+  {"name":"date time","params":{"function":"Wire.EchoDateTime","args":["2024-02-29T23:59:59.123456+08:00"]},"result":"2024-02-29T23:59:59.123456+08:00"},
+  {"name":"matching signature","params":{"function":"Wire.EchoSigned","args":["42"],"contract":{"version":[1,0,0],"parameters":[["value",[4,false]]],"result":[4,false]}},"result":"42"},
+  {"name":"stale signature","params":{"function":"Wire.EchoSigned","args":["42"],"contract":{"version":[2,0,0],"parameters":[["value",[4,false]]],"result":[4,false]}},"error":-32004},
+  {"name":"unsupported protocol version","jsonrpc":"1.0","params":{"function":"Accounts.Echo","args":[null]},"error":-32600}
+]
