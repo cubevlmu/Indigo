@@ -1,0 +1,15 @@
+// Arrays, calls, mutation and a C-style for loop.
+func Sum(values : int[]) : int {
+    var total = 0
+    for var i = 0; i < values.length; i++ {
+        total += values[i]
+    }
+    return total
+}
+
+func main() : int {
+    var values = new int[] { 1, 2, 3 }
+    values[0] += 2
+    values.append(4)
+    return Sum(values)
+}
