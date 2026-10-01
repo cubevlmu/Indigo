@@ -1,0 +1,9 @@
+module Examples.Math
+
+func SumSquares(n : int) : int {
+    var total = 0
+    for var i = 1; i <= n; i++ {
+        total += i * i
+    }
+    return total
+}
