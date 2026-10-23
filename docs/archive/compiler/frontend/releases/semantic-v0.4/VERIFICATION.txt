@@ -1,0 +1,16 @@
+Indigo Frontend + Semantic v0.3 verification
+
+Compiler: GNU C++ 14.2.0
+Language mode: C++20
+Build mode: INDIGO_BUILD_ANTLR_FRONTEND=OFF, INDIGO_BUILD_TESTS=ON
+
+CTest:
+  semantic_collector_smoke      PASS
+  semantic_duplicate_symbol     PASS
+  semantic_import_resolver      PASS
+  semantic_import_conflict      PASS
+  semantic_type_resolver        PASS
+  semantic_unknown_type         PASS
+  grammar_static_consistency    PASS
+
+Result: 8/8 passed.
