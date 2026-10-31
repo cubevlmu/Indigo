@@ -1,0 +1,21 @@
+Indigo Frontend + Semantic v0.6 verification
+
+Configuration:
+  C++ standard: C++20
+  ANTLR frontend: OFF for semantic-only verification
+  Build type: Release
+
+Results:
+  Build: PASS
+  Compiler warnings found in build log: 0
+  CTest: 26/26 passed
+
+Pass 5 coverage includes:
+  - all-path return
+  - missing return path
+  - unreachable code warning
+  - break/continue context
+  - rollback context
+  - nested transaction rejection
+  - statically infinite loop handling
+  - rollback resumes after transaction
