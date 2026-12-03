@@ -1,0 +1,8 @@
+func q() {
+    var x = from Order o
+        group by o.userId
+        having count(o.id) > 5
+        select {
+            id: o.userId
+        }
+}

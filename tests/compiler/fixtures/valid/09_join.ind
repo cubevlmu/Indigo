@@ -1,0 +1,5 @@
+func q() {
+    var x = from User u
+        left join Profile p on p.userId == u.id
+        select u
+}
