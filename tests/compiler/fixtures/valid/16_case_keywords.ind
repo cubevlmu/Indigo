@@ -1,0 +1,4 @@
+MoDuLe Mixed
+FuNc f(A : InT) : InT {
+    ReTuRn A
+}
