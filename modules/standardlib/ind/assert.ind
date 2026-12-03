@@ -1,0 +1,5 @@
+module Indigo.Std.Assert
+
+extern namespace Assert {
+    func That(condition : bool, message : string)
+}
