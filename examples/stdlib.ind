@@ -1,0 +1,14 @@
+import "../modules/standardlib/ind/math.ind"
+import "../modules/standardlib/ind/text.ind"
+import "../modules/standardlib/ind/console.ind"
+import "../modules/standardlib/ind/assert.ind"
+
+func main() : int {
+    var greeting = "Hello, Indigo 中😀"
+    Assert.That(Text.Length("中😀") == 2, "Length counts Unicode scalars")
+    Assert.That(Text.Slice("A中😀B", 1, 2) == "中😀", "Slice keeps complete scalars")
+    Assert.That(Math.AbsInt(-7) == 7, "AbsInt")
+    Console.PrintLine(greeting)
+    Console.PrintLine("sqrt(81) = " + Text.FromFloat(Math.Sqrt(81.0)))
+    return Math.ClampInt(42, 0, 10)
+}

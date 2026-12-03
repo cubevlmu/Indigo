@@ -1,0 +1,60 @@
+module Users
+
+// Bind the logical database Main in the host or with indigo --db.
+database Main {
+    table User {
+        id : int64 primary auto
+        name : string
+        age : int = 0
+    }
+}
+
+@export
+func AddUser(name : string, age : int) {
+    transaction {
+        insert new User { name: name, age: age }
+    }
+}
+
+func Birthday(name : string) {
+    update User u
+    where u.name == name
+    set {
+        u.age += 1
+    }
+}
+
+func RemoveUser(name : string) {
+    delete User u
+    where u.name == name
+}
+
+@export
+func CountUsers() : int {
+    return count from User u select u
+}
+
+func Adults(minAge : int) : User[] {
+    return from User u
+        where u.age >= minAge
+        order u.age desc
+        select u
+}
+
+@export
+func DiscardUser() {
+    transaction {
+        insert new User { name: "Discarded", age: 99 }
+        rollback
+    }
+}
+
+// On a fresh database: Alice becomes 23, Bob is deleted, Discarded is rolled back.
+func main() : int {
+    AddUser("Alice", 22)
+    AddUser("Bob", 41)
+    Birthday("Alice")
+    DiscardUser()
+    RemoveUser("Bob")
+    return CountUsers()
+}

@@ -1,0 +1,33 @@
+// Full integration demo for Indigo Runtime P0.
+// Compile with idcompiler; run with indigo --db Main=:memory: --schema.
+database Main {
+    table User {
+        id : int64 primary auto
+        name : string
+        age : int = 0
+    }
+}
+
+func Seed(name : string, age : int) {
+    transaction {
+        insert new User { name: name, age: age }
+    }
+}
+
+func ReadCount() : int {
+    return count from User u
+        select u
+}
+
+func Adults(minAge : int) : User[] {
+    return from User u
+        where u.age >= minAge
+        order u.age desc
+        select u
+}
+
+func main() : int {
+    Seed("Alice", 22)
+    Seed("Bob", 41)
+    return ReadCount()
+}
