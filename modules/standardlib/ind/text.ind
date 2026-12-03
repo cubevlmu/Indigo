@@ -1,0 +1,17 @@
+module Indigo.Std.Text
+
+extern namespace Text {
+    func Length(value : string) : int
+    func ByteLength(value : string) : int
+    func Slice(value : string, start : int, length : int) : string
+    func Contains(value : string, needle : string) : bool
+    func StartsWith(value : string, prefix : string) : bool
+    func EndsWith(value : string, suffix : string) : bool
+    func TrimAscii(value : string) : string
+    func Split(value : string, separator : string) : string[]
+    func JoinWith(values : string[], separator : string) : string
+    func ToUpperAscii(value : string) : string
+    func ToLowerAscii(value : string) : string
+    func FromInt(value : int64) : string
+    func FromFloat(value : float64) : string
+}

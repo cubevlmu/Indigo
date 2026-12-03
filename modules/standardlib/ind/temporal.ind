@@ -1,0 +1,11 @@
+module Indigo.Std.Temporal
+
+extern namespace Temporal {
+    func ParseDate(value : string) : date
+    func FormatDate(value : date) : string
+    func AddDays(value : date, days : int) : date
+    func ParseTime(value : string) : time
+    func FormatTime(value : time) : string
+    func ParseDateTime(value : string) : datetime
+    func FormatDateTime(value : datetime) : string
+}
