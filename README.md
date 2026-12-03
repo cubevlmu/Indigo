@@ -12,6 +12,15 @@ Indigo 是静态类型、数据库优先的 DSL，也是运行数据访问规则
 
 首次体验可运行 [C# 调用 SQLite 的 RPC 演示](examples/README.md#通过-rpc-调用-sqlite)，观察新增用户和事务回滚前后的记录数。
 
+## 获取源码
+
+```bash
+git clone --branch main https://github.com/cubevlmu/Indigo.git
+cd Indigo
+```
+
+V0.1.0 的使用说明和历史记录说明见[文档索引](docs/README.md)。
+
 ## 构建与运行
 
 构建需要 C++20 工具链、CMake、Ninja、JDK 和已初始化的 vcpkg。将 `VCPKG_ROOT` 指向 vcpkg 目录。CMake 通过 [vcpkg.json](vcpkg.json) 安装 C++ 依赖，并下载与 ANTLR C++ 运行库匹配的生成器 JAR。已有 JAR 时可用 `-DINDIGO_ANTLR_JAR=/path/to/antlr-4.13.2-complete.jar` 指定。

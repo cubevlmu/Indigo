@@ -21,3 +21,7 @@
 - [INDI 二进制格式](indi-binary-format-v1.md)和[模块加载](indi-binary-runtime-loading.md)
 
 [历史资料](archive/README.md)按编译器、运行时、早期设计和项目计划归档。
+
+## 仓库历史
+
+项目统一在 `main` 分支维护。2026 年 12 月 3 日整理源码时，将同一份项目快照分组提交，并合入一条按日模拟的历史。模拟提交覆盖 2026 年 3 月 1 日至 12 月 3 日，其正文标有 `Simulated daily timeline`。这些日期用于展示文件分组顺序。使用 `git log --first-parent main` 可查看主线整理和后续维护记录。
