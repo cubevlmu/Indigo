@@ -1,0 +1,99 @@
+module Accounts
+import "bridge.ind"
+import "../../../modules/standardlib/ind/convert.ind"
+
+struct AccountSummary {
+    id : int
+    name : string
+    nickname : string?
+}
+
+database Main {
+    table Person {
+        id : int primary
+        name : string
+        nickname : string?
+    }
+}
+
+@export
+func ListAccounts() : AccountSummary[] {
+    return from Person p
+        order p.id asc
+        select new AccountSummary { id: p.id, name: p.name, nickname: p.nickname }
+}
+
+@export
+func ListFromText(minimumId : string) : AccountSummary[] {
+    var minimum = Convert.ParseInt32(minimumId)
+    return from Person p
+        where p.id >= minimum
+        order p.id asc
+        select new AccountSummary { id: p.id, name: p.name, nickname: p.nickname }
+}
+
+@export
+func EchoRows(items : AccountSummary?[]) : AccountSummary?[] {
+    return items
+}
+
+@export
+func SetNickname(personId : int, nickname : string?) {
+    update Person p
+    where p.id == personId
+    set {
+        p.nickname = nickname
+    }
+}
+
+@export
+func Add(id : int, name : string) {
+    transaction {
+        insert new Person { id: id, name: name }
+    }
+}
+
+@export
+func ReadTotal() : int {
+    return count from Person p
+        select p
+}
+
+@export
+func Echo(tag : string?) : string? {
+    return tag
+}
+
+@export
+func ReadName(personId : int) : string {
+    return single from Person p
+        where p.id == personId
+        select p.name
+}
+
+@export
+func Rename(personId : int, newName : string) {
+    update Person p
+    where p.id == personId
+    set {
+        p.name = newName
+    }
+}
+
+@export
+func Remove(personId : int) {
+    delete Person p
+    where p.id == personId
+}
+
+@export
+func AddThenFail(newId : int, existingId : int) {
+    transaction {
+        insert new Person { id: newId, name: "pending" }
+        insert new Person { id: existingId, name: "duplicate" }
+    }
+}
+
+func Internal() : int {
+    return 123
+}

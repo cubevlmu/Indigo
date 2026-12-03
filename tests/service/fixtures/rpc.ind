@@ -1,0 +1,97 @@
+module Wire
+import "accounts.ind"
+import "../../../modules/standardlib/ind/text.ind"
+import "../../../modules/standardlib/ind/temporal.ind"
+import "../../../modules/standardlib/ind/collections.ind"
+import "../../../modules/standardlib/ind/convert.ind"
+
+@export
+func EchoSigned(value : int64) : int64 {
+    return value
+}
+
+@export
+func EchoUnsigned(value : uint64) : uint64 {
+    return value
+}
+
+@export
+func EchoBytes(value : bytes) : bytes {
+    return value
+}
+
+@export
+func EchoDecimal(value : decimal) : decimal {
+    return value
+}
+
+@export
+func EchoDate(value : date) : date {
+    return value
+}
+
+@export
+func EchoTime(value : time) : time {
+    return value
+}
+
+@export
+func EchoDateTime(value : datetime) : datetime {
+    return value
+}
+
+@export
+func Expand(value : string) : string {
+    var result = value
+    var i = 0
+    while i < 5 {
+        result += result
+        i += 1
+    }
+    return result
+}
+
+@export
+func NormalizeText(value : string, separator : string) : string {
+    return Text.JoinWith(Text.Split(Text.TrimAscii(value), separator), "|")
+}
+
+@export
+func ShiftDate(value : string, delta : int) : string {
+    return Temporal.FormatDate(Temporal.AddDays(Temporal.ParseDate(value), delta))
+}
+
+@export
+func CheckTime(value : string) : string {
+    return Temporal.FormatTime(Temporal.ParseTime(value))
+}
+
+@export
+func CheckDateTime(value : string) : string {
+    return Temporal.FormatDateTime(Temporal.ParseDateTime(value))
+}
+
+@export
+func QualifyIds(values : int[], limit : int) : int[] {
+    return Collections.TakeInt(Collections.DistinctInt(values), limit)
+}
+
+@export
+func EchoOptionalIds(values : int[]?) : int[]? {
+    return values
+}
+
+@export
+func ParseId(value : string) : int64 {
+    return Convert.ParseInt64(value)
+}
+
+@export
+func TryParseId(value : string) : int? {
+    return Convert.TryParseInt32(value)
+}
+
+@export
+func Restricted() : int {
+    return 7
+}
