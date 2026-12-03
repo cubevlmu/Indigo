@@ -1,0 +1,7 @@
+func f(n : int) {
+    for var i : int = 0; i < n; i++ {
+        if i == 3 {
+            break
+        }
+    }
+}
