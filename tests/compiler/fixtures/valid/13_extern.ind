@@ -1,0 +1,4 @@
+extern func log(message : string)
+extern namespace crypto {
+    func hash(data : bytes) : bytes
+}

@@ -1,0 +1,5 @@
+const A = 0xff
+const B = 0b1010
+const C = 1.5e2
+const D = "hello\n"
+const E = '中'
