@@ -1,0 +1,3 @@
+#pragma once
+
+#define INDIGO_PRODUCT_VERSION "@INDIGO_PRODUCT_VERSION@"
