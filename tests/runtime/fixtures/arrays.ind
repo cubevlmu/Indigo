@@ -1,0 +1,37 @@
+func ArrayFlow() : int {
+    var values = new int[] { 1, 2, 3 }
+    values[0] += (values[0] = 5)
+    values.append(4)
+    values.removeAt(1)
+    var total = 0
+    for var i = 0; i < values.length; i++ {
+        total += values[i]
+    }
+    return total
+}
+
+func Sized(n : int) : int {
+    var values = new int[n]
+    return values[0]
+}
+
+func Empty() : int {
+    var values = new int[] {}
+    values.append(5)
+    values.clear()
+    return values.length
+}
+
+func BadIndex() : int {
+    var values = new int[] { 1 }
+    return values[1]
+}
+
+func Spin() {
+    while true {
+    }
+}
+
+func Character(value : char) : char {
+    return value
+}

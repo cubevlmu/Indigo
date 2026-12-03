@@ -1,0 +1,97 @@
+import "../../../modules/standardlib/ind/math.ind"
+import "../../../modules/standardlib/ind/text.ind"
+import "../../../modules/standardlib/ind/console.ind"
+import "../../../modules/standardlib/ind/assert.ind"
+
+extern func HostTwice(value : int) : int
+
+func init() {
+    Console.Print("init;")
+}
+
+func NativeFree(value : int) : int {
+    return HostTwice(value)
+}
+
+func UnicodeLength(value : string) : int {
+    return Text.Length(value)
+}
+
+func ByteLength(value : string) : int {
+    return Text.ByteLength(value)
+}
+
+func Slice(value : string, start : int, length : int) : string {
+    return Text.Slice(value, start, length)
+}
+
+func Contains(value : string, needle : string) : bool {
+    return Text.Contains(value, needle)
+}
+
+func Prefix(value : string, prefix : string) : bool {
+    return Text.StartsWith(value, prefix)
+}
+
+func Suffix(value : string, suffix : string) : bool {
+    return Text.EndsWith(value, suffix)
+}
+
+func Upper(value : string) : string {
+    return Text.ToUpperAscii(value)
+}
+
+func Lower(value : string) : string {
+    return Text.ToLowerAscii(value)
+}
+
+func IntegerText(value : int64) : string {
+    return Text.FromInt(value)
+}
+
+func FloatText(value : float64) : string {
+    return Text.FromFloat(value)
+}
+
+func Absolute(value : int) : int {
+    return Math.AbsInt(value)
+}
+
+func Clamp(value : int, lower : int, upper : int) : int {
+    return Math.ClampInt(value, lower, upper)
+}
+
+func FloatAbsolute(value : float64) : float64 {
+    return Math.Abs(value)
+}
+
+func Root(value : float64) : float64 {
+    return Math.Sqrt(value)
+}
+
+func Power(value : float64, exponent : float64) : float64 {
+    return Math.Pow(value, exponent)
+}
+
+func Floor(value : float64) : float64 {
+    return Math.Floor(value)
+}
+
+func Ceiling(value : float64) : float64 {
+    return Math.Ceil(value)
+}
+
+func Emit(value : string) {
+    Console.Print(value)
+    Console.PrintLine(value)
+}
+
+func FailAssert() {
+    Assert.That(false, "intentional test failure")
+}
+
+func VerifyRuntime() : int {
+    var values = new int[] { 1, 2, 3 }
+    Assert.That(values.length == 3, "array survives native call")
+    return values.length
+}
