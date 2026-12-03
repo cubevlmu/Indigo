@@ -1,0 +1,32 @@
+Indigo Frontend + Semantic v0.7 verification
+===========================================
+
+Configuration:
+  C++ standard: C++20
+  ANTLR frontend: OFF (semantic-only verification)
+  Tests: ON
+
+Commands:
+  cmake -S . -B build-sem \
+    -DINDIGO_BUILD_ANTLR_FRONTEND=OFF \
+    -DINDIGO_BUILD_TESTS=ON
+  cmake --build build-sem -j2
+  ctest --test-dir build-sem --output-on-failure
+
+Observed result:
+  33/33 tests passed
+  0 tests failed
+  0 compiler warnings observed with -Wall -Wextra -Wpedantic
+
+Database-semantic coverage added in v0.7:
+  semantic_database_valid_schema
+  semantic_database_invalid_auto
+  semantic_database_foreign_key
+  semantic_database_sql_lowerability
+  semantic_database_mutation
+  semantic_database_schema_rules
+  semantic_database_cross_database_fk
+
+Note:
+  Full ANTLR-generated frontend verification remains dependent on an ANTLR
+  4.13.2 generator jar and compatible antlr4 C++ runtime package.
