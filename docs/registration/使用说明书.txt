@@ -1,0 +1,41 @@
+Indigo 数据库访问中间件软件 V0.1.0
+使用说明书
+一、用途与工作方式
+本软件供网络应用开发者集中定义、部署和调用数据库访问函数。
+开发者在 .ind 文件中声明逻辑数据库、表、函数和事务。
+idcompiler 编译源码并生成 .indi 模块，同时保存公开函数的契约。
+IndigoBind 读取同一份模块，为客户端生成带参数及结果类型的调用接口。
+indigod 加载模块，绑定实际数据库，按允许列表接收应用的 RPC 请求。
+下面以 Linux 上的 C# 客户端和 SQLite 为例，从源码验证一次完整调用。
+二、准备环境
+安装 C++20 工具链、CMake、Ninja、JDK、Python 3 和 .NET 8 SDK。
+初始化 vcpkg，将 VCPKG_ROOT 指向其根目录。在项目根目录打开终端。
+配置时启用 RPC 服务，随后编译项目：
+cmake -S . -B build -G Ninja -DINDIGO_BUILD_RPC=ON \
+  -DCMAKE_TOOLCHAIN_FILE="$VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake"
+cmake --build build --parallel 4
+运行 build/bin/idcompiler --version，应显示 idcompiler 0.1.0。
+其余三个工具使用同一选项可核对各自版本。
+三、运行客户端并核对结果
+执行 python3 examples/rpc/run.py。使用其他构建目录时追加 --bin-dir 及路径。
+脚本编译 examples/sqlite_workflow.ind，并以生成的代理构建 C# 客户端。
+服务使用本机临时端口、临时令牌和独立的 SQLite 内存库，启动时建表。
+客户端通过 CountUsers 查询初始记录数，预期显示 Initial users: 0。
+AddUser 在事务内插入 Alice 并提交，预期显示 After adding Alice: 1。
+DiscardUser 插入一条临时记录并执行 rollback，客户端再次调用 CountUsers。
+预期显示 After rolled-back insert: 1，说明回滚后记录总数保持为一条。
+任一步计数与预期不符，客户端报告错误；正常结束后脚本关闭服务。
+四、检查模块与持久化数据
+若要保留数据，用以下命令在当前目录创建模块并绑定一个新的数据库文件：
+build/bin/idcompiler compile examples/sqlite_workflow.ind -o users.indi
+build/bin/idcompiler verify users.indi
+build/bin/indigo users.indi --db Main=users.sqlite --schema
+入口函数执行插入、更新、回滚和删除，空库首次运行返回 1。
+使用新进程执行只读查询，检查上一步落盘的结果：
+build/bin/indigo users.indi --db Main=users.sqlite --entry Adults --arg 18
+返回的记录中应有 Alice，年龄为 23。再次执行默认入口会继续修改该文件。
+五、排查调用失败
+工具找不到时，核对 --bin-dir 指向含上述三个可执行文件的目录。
+服务未就绪时，查看启动错误，确认模块可读并绑定了逻辑库 Main。
+自行部署时，客户端和服务需使用一致的令牌，并允许所调用的导出函数。
+模块签名有变化时，从新模块重新生成客户端代理并重新构建应用。
