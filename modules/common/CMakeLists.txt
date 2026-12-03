@@ -1,0 +1,20 @@
+get_filename_component(indigo_manifest "${CMAKE_CURRENT_SOURCE_DIR}/../../vcpkg.json" ABSOLUTE)
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${indigo_manifest}")
+file(READ "${indigo_manifest}" manifest_json)
+string(JSON INDIGO_PRODUCT_VERSION GET "${manifest_json}" version)
+configure_file(src/indigo/Version.hpp.in generated/indigo/Version.hpp @ONLY)
+
+add_library(indigo_version INTERFACE)
+target_include_directories(indigo_version INTERFACE "${CMAKE_CURRENT_BINARY_DIR}/generated")
+
+file(GLOB_RECURSE common_sources CONFIGURE_DEPENDS "src/indigo/*.cpp")
+add_library(IdCommon STATIC ${common_sources})
+
+target_include_directories(IdCommon PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/src")
+target_compile_features(IdCommon PUBLIC cxx_std_20)
+set_target_properties(IdCommon PROPERTIES POSITION_INDEPENDENT_CODE ON)
+if(MSVC)
+  target_compile_options(IdCommon PRIVATE /W4 /permissive-)
+else()
+  target_compile_options(IdCommon PRIVATE -Wall -Wextra -Wpedantic)
+endif()
