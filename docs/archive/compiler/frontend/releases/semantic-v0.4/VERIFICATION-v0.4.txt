@@ -1,0 +1,32 @@
+Internal ctest changing into directory: /mnt/data/Indigo-Frontend-Semantic-v0.4/build-final
+Test project /mnt/data/Indigo-Frontend-Semantic-v0.4/build-final
+      Start  1: semantic_collector_smoke
+ 1/13 Test  #1: semantic_collector_smoke .........   Passed    0.00 sec
+      Start  2: semantic_duplicate_symbol
+ 2/13 Test  #2: semantic_duplicate_symbol ........   Passed    0.00 sec
+      Start  3: semantic_import_resolver
+ 3/13 Test  #3: semantic_import_resolver .........   Passed    0.00 sec
+      Start  4: semantic_import_conflict
+ 4/13 Test  #4: semantic_import_conflict .........   Passed    0.00 sec
+      Start  5: semantic_type_resolver
+ 5/13 Test  #5: semantic_type_resolver ...........   Passed    0.00 sec
+      Start  6: semantic_unknown_type
+ 6/13 Test  #6: semantic_unknown_type ............   Passed    0.00 sec
+      Start  7: semantic_symbol_binder
+ 7/13 Test  #7: semantic_symbol_binder ...........   Passed    0.00 sec
+      Start  8: semantic_parameter_shadow
+ 8/13 Test  #8: semantic_parameter_shadow ........   Passed    0.00 sec
+      Start  9: semantic_query_binder
+ 9/13 Test  #9: semantic_query_binder ............   Passed    0.00 sec
+      Start 10: semantic_extern_call_binder
+10/13 Test #10: semantic_extern_call_binder ......   Passed    0.00 sec
+      Start 11: semantic_undefined_symbol
+11/13 Test #11: semantic_undefined_symbol ........   Passed    0.00 sec
+      Start 12: grammar_static_consistency
+12/13 Test #12: grammar_static_consistency .......   Passed    0.71 sec
+      Start 13: semantic_static_consistency
+13/13 Test #13: semantic_static_consistency ......   Passed    0.58 sec
+
+100% tests passed, 0 tests failed out of 13
+
+Total Test time (real) =   1.31 sec
