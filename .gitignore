@@ -1,0 +1,22 @@
+# Local builds and tool caches
+build/
+/build-*/
+/compile_commands.json
+*.pdb
+/CMakeUserPresets.json
+/vcpkg_installed/
+/.codegraph/
+/.cache/
+.antlr/
+/sdk/csharp/bin/
+/sdk/csharp/obj/
+/sdk/java/target/
+/tests/service/csharp/bin/
+/tests/service/csharp/obj/
+
+# Local dependency metadata and archives
+*.zip
+/.vscode/*
+!/.vscode/settings.json
+.ccgui
+.editorconfig
