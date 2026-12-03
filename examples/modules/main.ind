@@ -1,0 +1,8 @@
+module Examples.App
+
+// Resolved relative to this file, then compiled into the same .indi module.
+import "math.ind"
+
+func main() : int {
+    return SumSquares(5)
+}
